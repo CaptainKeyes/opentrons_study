@@ -94,6 +94,7 @@ def run(protocol: protocol_api.ProtocolContext):
 '''
 #如果想直接在Spyder 里面自己观察这些东西，用get_protocol_api()即可
 from opentrons.simulate import get_protocol_api
+from opentrons import types  #Point 不是 Python 内置名字，它定义在 opentrons.types 模块里。协议脚本开头那句 from opentrons import types 就是为它服务的（详情见Useful Types）
 protocol = get_protocol_api("2.29",robot_type="Flex")
 plate = protocol.load_labware(
     "corning_96_wellplate_360ul_flat",
