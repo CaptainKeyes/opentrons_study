@@ -29,7 +29,7 @@ def run(protocol: protocol_api.ProtocolContext):
     # 3. Load trash
     trash = protocol.load_trash_bin("A3")
     
-    # 4. Load Thermocycler module
+    # 4. Load Thermocycler & HeaterShaker module
     tc_mod = protocol.load_module(module_name="thermocyclerModuleV2",location="B1")
     hs_mod = protocol.load_module(module_name="heaterShakerModuleV1",location="C1")
     #只能放1、3列
@@ -160,7 +160,6 @@ def run(protocol: protocol_api.ProtocolContext):
             mix_tubes,
             disposal_volume=5
         )
-        
         # 2. 每管加入对应的两种引物
         for group_index, mix_tube in enumerate(mix_tubes):
             pipette_50.transfer(
@@ -169,7 +168,6 @@ def run(protocol: protocol_api.ProtocolContext):
                 mix_tube,
                 new_tip="always"
             )
-    
         # 3. 2xMix 分装到三管并混匀
         pipette_1000.transfer(
             mix_volume,
@@ -216,7 +214,6 @@ def run(protocol: protocol_api.ProtocolContext):
     
             # 每组使用一个新枪头；组内只转移相同的 Master Mix；所以为了不污染枪头，设置了要悬空滴加
             pipette_50.pick_up_tip()
-    
             for destination in destination_wells:
                 pipette_50.aspirate(
                     reaction_mix_volume,
@@ -224,15 +221,12 @@ def run(protocol: protocol_api.ProtocolContext):
                     #自作聪明，本来reaction_mix_volume就是没*extra_factor的
                     mix_tube
                 )
-                
                 pipette_50.dispense(
                     reaction_mix_volume,
                     destination, #即，此处可以设置destination.top(z=-1)
                 )
-                
                 #这里怎么贴壁加啊，好像没法贴壁加，只能加了再贴壁
                 #这里blow_out好像也没意义，你不贴壁，blow_out出来后，mix的液体也打不进孔里
-    
                 # 先打液，再触壁
                 pipette_50.touch_tip(
                     location=destination, 
@@ -240,8 +234,6 @@ def run(protocol: protocol_api.ProtocolContext):
                     v_offset=-2,
                     speed=20
                 )
-                
-    
             pipette_50.drop_tip()
         
         pipette_50.well_bottom_clearance.dispense =  1 
@@ -266,7 +258,6 @@ def run(protocol: protocol_api.ProtocolContext):
             )
             #一般程序默认是加样的时候是在底部
             #If you specify a single location like the well "A1", the pipette will aspirate from a default position 1 mm above the bottom center of that well. To change the default clearance, first set the aspirate attribute of well_bottom_clearance
-            
             '''
             如果先加mix，再加sample，记得把sample加在液面下（虽然默认都是孔底上1mm，但是加在液面下可以减少mix损失
             pipette_50.distribute(
@@ -281,11 +272,10 @@ def run(protocol: protocol_api.ProtocolContext):
             方法二：让移液器“探测液面”（用于未知体积）
             得亏这里放在annotation中，否则程序就报错了
             '''
-        
         #把低体积模式给关掉
         pipette_50.configure_for_volume(10) 
     
-def move_plate_to_shaker_pcr_module():
+    def move_plate_to_shaker_pcr_module():
         # 1. 先移动到shaker module上振荡混匀
         #按理来说latch都是打开的，但是保险起见再打开一下
         hs_mod.open_labware_latch()
@@ -364,8 +354,6 @@ def move_plate_to_shaker_pcr_module():
     # --------------------------------------------------------
     # C. 主流程：按实验顺序调用控制函数
     # --------------------------------------------------------
-
-    #这就是函数块的好处，只需要改函数块就行，别的地方不用动
     with protocol.group_steps(name="prepare_master_mix"):
         prepare_master_mix()
     with protocol.group_steps(name="add_samples_to_pcr_plate"):
@@ -376,6 +364,10 @@ def move_plate_to_shaker_pcr_module():
         move_plate_to_shaker_pcr_module()
     with protocol.group_steps(name="pcr_program"):
         pcr_program()
+    
+    
+    
+    
             
         
             

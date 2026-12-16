@@ -79,7 +79,7 @@ def run(protocol: protocol_api.ProtocolContext):
         new_tip="never")
     right_pipette.touch_tip(
         location=None, #location=source：在源孔触壁；location=dest：在目标孔触壁
-        radius=0.36, #触壁位置距离孔中心约为孔半径的 36%
+        radius=0.36, #触壁位置距离孔中心约为孔半径的 36%；radius 越接近 1，接触位置越靠近孔壁；越接近 0，越靠近孔中心。
         v_offset= -2.2, #触壁高度相对于孔顶部向下 2.2 mm
         speed=70.2) #触壁移动速度为 70.2 mm/s
         #mm_from_edge=0.7 吸头距离孔壁边缘 0.7 mm

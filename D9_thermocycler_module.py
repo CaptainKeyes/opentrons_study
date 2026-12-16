@@ -31,8 +31,7 @@ def run(protocol: protocol_api.ProtocolContext):
     # 4. Load module
     #Use the load_labware() method on the module context to load labware on a module. 
     #Thermocycler的位置固定在B1
-    tc_mod = protocol.load_module(
-        module_name="thermocyclerModuleV2")
+    tc_mod = protocol.load_module(module_name="thermocyclerModuleV2")
     tc_plate = tc_mod.load_labware( 
         name="opentrons_96_wellplate_200ul_pcr_full_skirt",
         label="Temperature-Controlled Tubes")#顾名思义，label这个参数可有可无

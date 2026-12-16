@@ -66,7 +66,7 @@ def run(protocol: protocol_api.ProtocolContext):
     pipette_8chan.dispense(volume=13, location=plate["E4"])
     #奇怪，其实这里吸plate["D3"]和吸plate["A3"]是一样的，因为8-channel都是吸一列，但是我用dispense到plate["A4"]，simulation就能显示4列有13ul，而写dispense到plate["E4"]，simulation就不显示，可能是模拟器的问题吧。
     pipette_8chan.drop_tip()
-    
+    7
     # 6. 8-channel, 384-well plate example
     
     #In general, you should specify wells in the first row of a well plate when using multi-channel pipettes. An exception to this rule is when using 384-well plates. The greater well density means the nozzles of a multi-channel pipette can only access every other well in a column. Specifying well A1 accesses every other well starting with the first (rows A, C, E, G, I, K, M, and O). Similarly, specifying well B1 also accesses every other well, but starts with the second (rows B, D, F, H, J, L, N, and P).
@@ -112,7 +112,7 @@ def run(protocol: protocol_api.ProtocolContext):
     #These flow rates will remain in effect until you change the flow_rate attribute again or call configure_for_volume(). Calling configure_for_volume() always resets all pipette flow rates to the defaults for the mode that it sets.
     #这也是老知识点了。低容量模式的时候用过。
     pipette_1chan.configure_for_volume(30)
-
+    
     if not pipette_1chan.has_tip:
         pipette_1chan.pick_up_tip()
     #检查是否已经有枪头，这样可以避免重复拾取枪头。

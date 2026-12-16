@@ -68,10 +68,10 @@ def run(protocol: protocol_api.ProtocolContext):
     #这样做是不对的，因为是先得到plate.rows()[:6]这A-F一整行的切片，无法对其中的列进行操作。   
     #--------------重要------------------
     for i in range(3):
-        source = plate.rows()[0][i+1]  
+        source = plate.columns()[1][i]  
         # i=0 → A2
-        # i=1 → A3
-        # i=2 → A4
+        # i=1 → B2
+        # i=2 → C2
         dest = []
         for row in plate.rows()[:6]:
             for well in row[i*3+3:i*3+6]:
@@ -135,8 +135,8 @@ def run(protocol: protocol_api.ProtocolContext):
     #这里可以把source也用row_name变量替换掉
     sources = [
         plate["A2"],
-        plate["A3"],
-        plate["A4"]
+        plate["B2"],
+        plate["C2"]
         ]
     for i, source in enumerate(sources):
         dest = [
@@ -201,9 +201,12 @@ def run(protocol: protocol_api.ProtocolContext):
     for i, source in enumerate(sources):
     第一次循环时候
     即一次性生成i=0,source=plate["A2"]
+    这样，就把source的孔，通过i这个变量，和dest的孔联系起来了！
     
     即，学 rows()/columns() 是理解板的位置，enumerate() 是理解如何批量控制这些位置。
     '''
+    
+
 
     
 

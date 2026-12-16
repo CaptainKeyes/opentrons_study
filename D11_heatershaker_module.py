@@ -133,11 +133,10 @@ def run(protocol: protocol_api.ProtocolContext):
     '''
     protocol.move_labware(labware=hs_plate,new_location="B1",use_gripper=False)
     protocol.move_labware(labware=hs_adapter,new_location="B2",use_gripper=False)
-    hs_plate1 = protocol.load_labware("nest_96_wellplate_200ul_flat", "C1")
-    hs_adapter1 = protocol.load_adapter("opentrons_96_flat_bottom_adapter","C3")
+    hs_adapter1= protocol.load_adapter("opentrons_96_pcr_adapter", "C1")
     hs_mod.set_and_wait_for_temperature(celsius=75)
     protocol.move_labware(labware=hs_adapter1,  new_location=hs_mod, use_gripper=False)
-    protocol.move_labware(labware=hs_plate1,  new_location=hs_adapter1, use_gripper=False)  # adaptor有专门的适配板子，"opentrons_96_wellplate_200ul_pcr_full_skirt"板不能放到hs的适配器上
+    protocol.move_labware(labware=plate_PCR,  new_location=hs_adapter1, use_gripper=True)  # 每种adaptor有专门的适配板子，"opentrons_96_wellplate_200ul_pcr_full_skirt"板不能放到hs的opentrons_96_flat_bottom_adapter上
     hs_mod.close_labware_latch()   # 振荡前关锁扣
     hs_mod.set_shake_speed(500)
     
@@ -170,6 +169,7 @@ def run(protocol: protocol_api.ProtocolContext):
     hs_mod.set_shake_speed(500)
     
     '''
+    
     
     
     
