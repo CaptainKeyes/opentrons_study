@@ -68,6 +68,7 @@ def run(protocol: protocol_api.ProtocolContext):
         name = "Meniscus",description = "It returns a position at the surface of liquid, or meniscus, inside a well.")
     plate["A4"].meniscus(z=-1, target= "end") 
     # 1 mm below the meniscus of liquid inside the well
+    # 这是获得这个值，又不是执行动作，无所谓
     #The liquid meniscus in a well changes during aspirating or dispensing, so you'll also need to specify a target position relative to the meniscus. Each position target is useful in different scenarios（原因就是因为加样后液面会上升）:
     #Set target="start" to target the existing liquid meniscus in the destination well before a dispense. #加/吸样前
     #Set target="end" to ensure the pipette stays submerged while aspirating, or to avoid touching liquid in the destination well while dispensing. #加/吸样后
